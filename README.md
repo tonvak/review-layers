@@ -1,4 +1,4 @@
-<img src="images/icon.png" alt="" width="96" align="right">
+<img src="images/icon.png" alt="" width="60" align="right">
 
 # Review Layers
 
