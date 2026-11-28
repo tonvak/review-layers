@@ -1,0 +1,504 @@
+{
+  "name": "review-layers",
+  "displayName": "Review Layers",
+  "description": "Review your AI agent's changes one flow at a time: per-flow diffs, in-code review threads, and staging as you review.",
+  "version": "0.1.0",
+  "publisher": "tonvak",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e2430",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/tonvak/review-layers#readme",
+  "bugs": {
+    "url": "https://github.com/tonvak/review-layers/issues"
+  },
+  "keywords": [
+    "code review",
+    "review",
+    "ai",
+    "agent",
+    "copilot",
+    "cursor",
+    "diff",
+    "git",
+    "staging",
+    "flow",
+    "layers"
+  ],
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tonvak/review-layers.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.layers.json"
+  ],
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "layers.view",
+          "name": "Layers"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "layers.view",
+        "contents": "Open a folder that is a Git repository to review its changes in layers.",
+        "when": "layers.state == noRepo"
+      },
+      {
+        "view": "layers.view",
+        "contents": "No unstaged changes to review.\nWhen you have changes, group them into layers with a coding agent or by hand.\n[Copy Prompt for Agent](command:layers.copyAgentPrompt)\n[New Layer](command:layers.newLayer)",
+        "when": "layers.state == ready"
+      }
+    ],
+    "commands": [
+      {
+        "command": "layers.refresh",
+        "title": "Refresh",
+        "category": "Layers",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "layers.newLayer",
+        "title": "New Layer…",
+        "category": "Layers",
+        "icon": "$(add)"
+      },
+      {
+        "command": "layers.renameLayer",
+        "title": "Rename Layer…",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.deleteLayer",
+        "title": "Delete Layer…",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.toggleNeedsFixing",
+        "title": "Toggle Needs Fixing",
+        "category": "Layers",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "layers.stageLayer",
+        "title": "Stage Layer",
+        "category": "Layers",
+        "icon": "$(add)"
+      },
+      {
+        "command": "layers.toggleFileNeedsFixing",
+        "title": "Toggle Needs Fixing",
+        "category": "Layers",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "layers.markReviewed",
+        "title": "Mark Reviewed (Stage)",
+        "category": "Layers",
+        "icon": "$(check)"
+      },
+      {
+        "command": "layers.moveToLayer",
+        "title": "Move to Layer…",
+        "category": "Layers",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "layers.nextChange",
+        "title": "Next Change in Layer",
+        "category": "Layers",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "layers.previousChange",
+        "title": "Previous Change in Layer",
+        "category": "Layers",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "layers.openFile",
+        "title": "Open File in Layer",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.openHunk",
+        "title": "Open Change",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.addReviewComment",
+        "title": "Add Review Comment",
+        "category": "Layers",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "layers.copyAgentPrompt",
+        "title": "Copy Prompt for Agent",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.openLayersFile",
+        "title": "Open .layers.json",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.diffSideBySide",
+        "title": "Show Side by Side",
+        "category": "Layers",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "layers.diffInline",
+        "title": "Show Inline (Unified)",
+        "category": "Layers",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "layers.submitReviewComment",
+        "title": "Write in Code",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.cancelReviewComment",
+        "title": "Cancel",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.openThread",
+        "title": "Open Thread",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.replyToThread",
+        "title": "Reply",
+        "category": "Layers",
+        "icon": "$(reply)"
+      },
+      {
+        "command": "layers.resolveThread",
+        "title": "Resolve (Remove from Code)",
+        "category": "Layers",
+        "icon": "$(check)"
+      },
+      {
+        "command": "layers.resolveCommentThread",
+        "title": "Resolve (Remove from Code)",
+        "category": "Layers",
+        "icon": "$(check)"
+      },
+      {
+        "command": "layers.copyReviewInstructions",
+        "title": "Copy Review Instructions for Agent",
+        "category": "Layers"
+      },
+      {
+        "command": "layers.hideReviewed",
+        "title": "Hide Reviewed Files",
+        "category": "Layers",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "layers.showReviewed",
+        "title": "Show Reviewed Files",
+        "category": "Layers",
+        "icon": "$(eye-closed)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "layers.newLayer",
+          "when": "view == layers.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "layers.previousChange",
+          "when": "view == layers.view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "layers.nextChange",
+          "when": "view == layers.view",
+          "group": "navigation@3"
+        },
+        {
+          "command": "layers.refresh",
+          "when": "view == layers.view",
+          "group": "navigation@4"
+        },
+        {
+          "command": "layers.copyAgentPrompt",
+          "when": "view == layers.view",
+          "group": "1_layers@1"
+        },
+        {
+          "command": "layers.openLayersFile",
+          "when": "view == layers.view",
+          "group": "1_layers@2"
+        },
+        {
+          "command": "layers.copyReviewInstructions",
+          "when": "view == layers.view",
+          "group": "1_layers@2"
+        },
+        {
+          "command": "layers.hideReviewed",
+          "when": "view == layers.view && !layers.hideReviewed",
+          "group": "navigation@0"
+        },
+        {
+          "command": "layers.showReviewed",
+          "when": "view == layers.view && layers.hideReviewed",
+          "group": "navigation@0"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "layers.toggleNeedsFixing",
+          "when": "view == layers.view && viewItem == layer",
+          "group": "inline@1"
+        },
+        {
+          "command": "layers.stageLayer",
+          "when": "view == layers.view && viewItem =~ /^(layer|unsorted)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "layers.moveToLayer",
+          "when": "view == layers.view && viewItem =~ /^(folder|file([.]flagged)?|hunk)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "layers.markReviewed",
+          "when": "view == layers.view && viewItem =~ /^(folder|file([.]flagged)?)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "layers.markReviewed",
+          "when": "view == layers.view && viewItem =~ /^(folder|file([.]flagged)?)$/",
+          "group": "1_stage@1"
+        },
+        {
+          "command": "layers.stageLayer",
+          "when": "view == layers.view && viewItem =~ /^(layer|unsorted)$/",
+          "group": "1_stage@1"
+        },
+        {
+          "command": "layers.toggleNeedsFixing",
+          "when": "view == layers.view && viewItem == layer",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "layers.renameLayer",
+          "when": "view == layers.view && viewItem == layer",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "layers.deleteLayer",
+          "when": "view == layers.view && viewItem == layer",
+          "group": "3_delete@1"
+        },
+        {
+          "command": "layers.moveToLayer",
+          "when": "view == layers.view && viewItem =~ /^(folder|file([.]flagged)?|hunk)$/",
+          "group": "1_move@1"
+        },
+        {
+          "command": "layers.toggleFileNeedsFixing",
+          "when": "view == layers.view && viewItem =~ /^(reviewedFile|file)([.]flagged)?$/",
+          "group": "inline@3"
+        },
+        {
+          "command": "layers.toggleFileNeedsFixing",
+          "when": "view == layers.view && viewItem =~ /^(reviewedFile|file)([.]flagged)?$/",
+          "group": "1_move@2"
+        },
+        {
+          "command": "layers.replyToThread",
+          "when": "view == layers.view && viewItem =~ /^thread[.]/",
+          "group": "inline@1"
+        },
+        {
+          "command": "layers.resolveThread",
+          "when": "view == layers.view && viewItem =~ /^thread[.](answered|fixed)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "layers.replyToThread",
+          "when": "view == layers.view && viewItem =~ /^thread[.]/",
+          "group": "1_thread@1"
+        },
+        {
+          "command": "layers.resolveThread",
+          "when": "view == layers.view && viewItem =~ /^thread[.]/",
+          "group": "1_thread@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "layers.addReviewComment",
+          "when": "editorTextFocus && !editorReadonly",
+          "group": "1_modification@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "layers.addReviewComment",
+          "when": "layers.inLayerDiff && resourceScheme == file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "layers.diffInline",
+          "when": "layers.inLayerDiff && config.diffEditor.renderSideBySide",
+          "group": "navigation@2"
+        },
+        {
+          "command": "layers.diffSideBySide",
+          "when": "layers.inLayerDiff && !config.diffEditor.renderSideBySide",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "layers.toggleFileNeedsFixing",
+          "when": "false"
+        },
+        {
+          "command": "layers.openFile",
+          "when": "false"
+        },
+        {
+          "command": "layers.openHunk",
+          "when": "false"
+        },
+        {
+          "command": "layers.moveToLayer",
+          "when": "false"
+        },
+        {
+          "command": "layers.markReviewed",
+          "when": "false"
+        },
+        {
+          "command": "layers.submitReviewComment",
+          "when": "false"
+        },
+        {
+          "command": "layers.cancelReviewComment",
+          "when": "false"
+        },
+        {
+          "command": "layers.openThread",
+          "when": "false"
+        },
+        {
+          "command": "layers.replyToThread",
+          "when": "false"
+        },
+        {
+          "command": "layers.resolveThread",
+          "when": "false"
+        },
+        {
+          "command": "layers.resolveCommentThread",
+          "when": "false"
+        }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "layers.addReviewComment",
+          "when": "resourceScheme == file && !isInDiffLeftEditor",
+          "group": "1_layers@1"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "layers.submitReviewComment",
+          "when": "commentController == layers.review",
+          "group": "inline@1"
+        },
+        {
+          "command": "layers.cancelReviewComment",
+          "when": "commentController == layers.review",
+          "group": "inline@2"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "layers.resolveCommentThread",
+          "when": "commentController == layers.review && commentThread =~ /^(answered|fixed)$/",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "layers.nextChange",
+        "key": "ctrl+alt+pagedown"
+      },
+      {
+        "command": "layers.previousChange",
+        "key": "ctrl+alt+pageup"
+      },
+      {
+        "command": "layers.addReviewComment",
+        "key": "ctrl+alt+r",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": ".layers.json",
+        "url": "./schemas/layers.schema.json"
+      }
+    ],
+    "configuration": {
+      "title": "Layers",
+      "properties": {
+        "layers.autoSaveReviewComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save a file automatically shortly after you edit one of its review threads (REVIEW: / ANSWER: / FIX: comments)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check-bundle",
+    "vscode:prepublish": "node esbuild.mjs --production && node scripts/check-bundle.cjs",
+    "package": "vsce package --no-dependencies",
+    "check-bundle": "node scripts/check-bundle.cjs"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.6",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "3.2.1",
+    "esbuild": "0.24.0",
+    "eslint": "9.15.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.15.0",
+    "vitest": "2.1.8"
+  }
+}

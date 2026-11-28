@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Layers",
+  "description": "Groups uncommitted changes into review layers (one per flow).",
+  "type": "object",
+  "required": ["version", "layers"],
+  "properties": {
+    "version": { "const": 1 },
+    "layers": {
+      "type": "array",
+      "description": "Layers in review order. Layer names must be unique.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "status": {
+            "enum": ["unreviewed", "needs-fixing"],
+            "default": "unreviewed"
+          },
+          "needsFixing": {
+            "type": "array",
+            "description": "Files of this layer flagged \"needs fixing\" by hand.",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "ranges": {
+            "type": "array",
+            "description": "Lines this layer owns. One file may appear in several layers.",
+            "items": {
+              "type": "object",
+              "required": ["file", "start", "end"],
+              "properties": {
+                "file": { "type": "string", "description": "Repo-relative path with forward slashes." },
+                "start": { "type": "integer", "minimum": 1, "description": "First line (1-based) in the working-tree file." },
+                "end": { "type": "integer", "minimum": 1, "description": "Last line (inclusive)." }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

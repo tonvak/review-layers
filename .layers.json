@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "layers": [
+    {
+      "name": "Git safety",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/git/GitClient.ts", "start": 1, "end": 123 },
+        { "file": "src/git/GitError.ts", "start": 1, "end": 9 },
+        { "file": "test/allowlist.test.ts", "start": 1, "end": 37 },
+        { "file": "eslint.config.mjs", "start": 1, "end": 46 },
+        { "file": "src/git/GitAllowlist.ts", "start": 1, "end": 29 },
+        { "file": "src/git/ForbiddenGitCommandError.ts", "start": 1, "end": 8 },
+        { "file": "src/core/model/git.ts", "start": 1, "end": 28 },
+        { "file": "README.md", "start": 124, "end": 141 }
+      ]
+    },
+    {
+      "name": "Reading changes",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/core/DiffParser.ts", "start": 1, "end": 71 },
+        { "file": "src/core/UntrackedFile.ts", "start": 1, "end": 62 },
+        { "file": "test/DiffParser.test.ts", "start": 1, "end": 104 },
+        { "file": "test/helpers.ts", "start": 1, "end": 26 },
+        { "file": "test/untrackedAndPatch.test.ts", "start": 1, "end": 44 },
+        { "file": "src/core/GitPath.ts", "start": 1, "end": 34 },
+        { "file": "src/core/TextUtils.ts", "start": 1, "end": 21 },
+        { "file": "src/core/model/diff.ts", "start": 1, "end": 28 },
+        { "file": "README.md", "start": 142, "end": 147 }
+      ]
+    },
+    {
+      "name": "Grouping into layers",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/core/Span.ts", "start": 1, "end": 23 },
+        { "file": "src/tracking/EditTracker.ts", "start": 1, "end": 82 },
+        { "file": "test/assign.test.ts", "start": 1, "end": 40 },
+        { "file": "test/spanAndRangeList.test.ts", "start": 1, "end": 72 },
+        { "file": "test/schemaAndLayers.test.ts", "start": 35, "end": 82 },
+        { "file": "src/core/RangeList.ts", "start": 1, "end": 73 },
+        { "file": "src/core/model/groups.ts", "start": 1, "end": 26 },
+        { "file": "src/core/LayerManager.ts", "start": 1, "end": 147 },
+        { "file": "src/core/model/layers.ts", "start": 1, "end": 32 }
+      ]
+    },
+    {
+      "name": ".layers.json and agents",
+      "status": "needs-fixing",
+      "needsFixing": [
+        "src/core/agentPrompt.ts"
+      ],
+      "ranges": [
+        { "file": "src/core/LayersFileFormat.ts", "start": 1, "end": 105 },
+        { "file": "src/store/LayerStore.ts", "start": 1, "end": 138 },
+        { "file": "schemas/layers.schema.json", "start": 1, "end": 45 },
+        { "file": "src/commands/fileCommands.ts", "start": 1, "end": 27 },
+        { "file": "test/schemaAndLayers.test.ts", "start": 1, "end": 34 },
+        { "file": "src/core/model/prompts.ts", "start": 1, "end": 66 },
+        { "file": "src/commands/FileCommands.ts", "start": 1, "end": 26 },
+        { "file": "README.md", "start": 92, "end": 123 }
+      ]
+    },
+    {
+      "name": "Viewing a layer",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/providers/BaseContentProvider.ts", "start": 1, "end": 57 },
+        { "file": "src/navigation/Navigator.ts", "start": 1, "end": 120 },
+        { "file": "src/views/LayerDiffView.ts", "start": 1, "end": 39 },
+        { "file": "src/core/HunkApplier.ts", "start": 1, "end": 22 }
+      ]
+    },
+    {
+      "name": "Staging a layer",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "test/untrackedAndPatch.test.ts", "start": 45, "end": 67 },
+        { "file": "test/git.integration.test.ts", "start": 1, "end": 127 },
+        { "file": "src/commands/Stager.ts", "start": 1, "end": 125 },
+        { "file": "src/core/PatchBuilder.ts", "start": 1, "end": 45 }
+      ]
+    },
+    {
+      "name": "Tree view and commands",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/extension.ts", "start": 1, "end": 12 },
+        { "file": "src/model/ReviewModel.ts", "start": 1, "end": 290 },
+        { "file": "src/model/refreshTriggers.ts", "start": 1, "end": 40 },
+        { "file": "src/views/LayerTreeProvider.ts", "start": 1, "end": 188 },
+        { "file": "src/views/statusStyle.ts", "start": 1, "end": 11 },
+        { "file": "src/commands/context.ts", "start": 1, "end": 16 },
+        { "file": "src/commands/layerCommands.ts", "start": 1, "end": 53 },
+        { "file": "src/commands/moveToLayer.ts", "start": 1, "end": 34 },
+        { "file": "src/commands/pickers.ts", "start": 1, "end": 65 },
+        { "file": "src/util/paths.ts", "start": 1, "end": 17 },
+        { "file": "package.json", "start": 1, "end": 478 },
+        { "file": "src/commands/selection.ts", "start": 1, "end": 32 },
+        { "file": "src/core/fileTree.ts", "start": 1, "end": 70 },
+        { "file": "test/fileTree.test.ts", "start": 1, "end": 32 },
+        { "file": "test/rows.test.ts", "start": 1, "end": 67 },
+        { "file": "src/providers/RowDecorationProvider.ts", "start": 1, "end": 20 },
+        { "file": "test/reviewThreads.test.ts", "start": 1, "end": 83 },
+        { "file": "src/providers/ReviewCommentHover.ts", "start": 1, "end": 17 },
+        { "file": "src/providers/ReviewCommentController.ts", "start": 1, "end": 158 },
+        { "file": "src/commands/threadCommands.ts", "start": 1, "end": 36 },
+        { "file": "src/tracking/ReviewAutoSave.ts", "start": 1, "end": 94 },
+        { "file": "src/views/ReviewedFilter.ts", "start": 1, "end": 48 },
+        { "file": "src/LayersExtension.ts", "start": 1, "end": 90 },
+        { "file": "src/commands/CommandRegistry.ts", "start": 1, "end": 63 },
+        { "file": "src/commands/LayerCommands.ts", "start": 1, "end": 53 },
+        { "file": "src/commands/MoveToLayer.ts", "start": 1, "end": 34 },
+        { "file": "src/commands/Pickers.ts", "start": 1, "end": 64 },
+        { "file": "src/commands/Selection.ts", "start": 1, "end": 32 },
+        { "file": "src/core/FileTree.ts", "start": 1, "end": 70 },
+        { "file": "src/core/ReviewRows.ts", "start": 1, "end": 57 },
+        { "file": "src/core/model/fileTree.ts", "start": 1, "end": 17 },
+        { "file": "src/core/model/rows.ts", "start": 1, "end": 26 },
+        { "file": "src/model/RefreshTriggers.ts", "start": 1, "end": 39 },
+        { "file": "src/util/Debouncer.ts", "start": 1, "end": 22 },
+        { "file": "src/util/Paths.ts", "start": 1, "end": 17 },
+        { "file": "src/views/StatusStyle.ts", "start": 1, "end": 11 },
+        { "file": "src/views/TreeItemFactory.ts", "start": 1, "end": 150 },
+        { "file": "src/views/TreeNodes.ts", "start": 1, "end": 22 },
+        { "file": "src/views/model/nodes.ts", "start": 1, "end": 50 },
+        { "file": "src/views/model/labels.ts", "start": 1, "end": 52 },
+        { "file": "src/views/model/editor.ts", "start": 1, "end": 54 },
+        { "file": "README.md", "start": 1, "end": 23 },
+        { "file": "README.md", "start": 38, "end": 91 }
+      ]
+    },
+    {
+      "name": "Project setup",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "package.json", "start": 479, "end": 504 },
+        { "file": "tsconfig.json", "start": 1, "end": 19 },
+        { "file": "esbuild.mjs", "start": 1, "end": 27 },
+        { "file": ".gitignore", "start": 1, "end": 3 },
+        { "file": ".vscodeignore", "start": 1, "end": 15 },
+        { "file": ".vscode/launch.json", "start": 1, "end": 13 },
+        { "file": ".vscode/tasks.json", "start": 1, "end": 11 },
+        { "file": "package-lock.json", "start": 1, "end": 6067 },
+        { "file": "scripts/check-bundle.cjs", "start": 1, "end": 35 },
+        { "file": "AGENTS.md", "start": 1, "end": 27 },
+        { "file": ".github/workflows/release.yml", "start": 1, "end": 67 },
+        { "file": "LICENSE", "start": 1, "end": 19 },
+        { "file": "CHANGELOG.md", "start": 1, "end": 15 },
+        { "file": "CONTRIBUTING.md", "start": 1, "end": 41 },
+        { "file": ".github/ISSUE_TEMPLATE/bug_report.yml", "start": 1, "end": 29 },
+        { "file": ".github/ISSUE_TEMPLATE/feature_request.yml", "start": 1, "end": 15 },
+        { "file": ".github/ISSUE_TEMPLATE/config.yml", "start": 1, "end": 1 },
+        { "file": "images/source/icon.svg", "start": 1, "end": 17 },
+        { "file": "images/source/social-preview.html", "start": 1, "end": 32 },
+        { "file": "README.md", "start": 24, "end": 37 },
+        { "file": "README.md", "start": 148, "end": 193 }
+      ]
+    },
+    {
+      "name": "Review threads",
+      "status": "unreviewed",
+      "ranges": [
+        { "file": "src/core/ThreadParser.ts", "start": 1, "end": 75 },
+        { "file": "src/core/model/threads.ts", "start": 1, "end": 42 },
+        { "file": "src/core/model/language.ts", "start": 1, "end": 13 },
+        { "file": "src/language/CommentSyntaxLookup.ts", "start": 1, "end": 46 },
+        { "file": "src/commands/ReviewCommentCommand.ts", "start": 1, "end": 99 },
+        { "file": "src/commands/ThreadCommands.ts", "start": 1, "end": 36 }
+      ]
+    }
+  ]
+}

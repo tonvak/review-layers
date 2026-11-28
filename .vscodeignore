@@ -1,0 +1,15 @@
+.vscode/**
+src/**
+test/**
+node_modules/**
+**/*.map
+*.mjs
+tsconfig.json
+scripts/**
+AGENTS.md
+.github/**
+docs/**
+images/source/**
+images/social-preview.png
+.layers.json
+.gitignore

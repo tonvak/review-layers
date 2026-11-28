@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Layers output
+      description: Anything in View → Output → Layers.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Editor and version
+      placeholder: VS Code 1.98, Cursor 1.2, ...
+    validations:
+      required: true
+  - type: input
+    id: extension
+    attributes:
+      label: Review Layers version
+      placeholder: 0.1.0
